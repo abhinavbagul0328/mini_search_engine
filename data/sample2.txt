@@ -1,0 +1,2 @@
+Data structures like arrays, linked lists, trees, and graphs are essential for writing efficient programs.
+Inverted index, trie, and cache design are common topics in search engine implementations.

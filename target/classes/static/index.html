@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Search Engine</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="page-shell">
+        <div class="background-grid"></div>
+        <header class="hero-panel">
+            <div class="hero-copy">
+                <span class="eyebrow">Mini Google</span>
+                <h1>Search your files faster with style</h1>
+                <p>Explore text, code, documents, and folders with autocomplete, ranking, and instant cache-powered search.</p>
+                <div class="hero-badges">
+                    <span>LRU Cache</span>
+                    <span>TF-IDF Ranking</span>
+                    <span>Autocomplete</span>
+                    <span>File Indexing</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <div class="visual-header">Search results</div>
+                    <div class="visual-item accent">Java & PDF files</div>
+                    <div class="visual-item">Recent queries</div>
+                    <div class="visual-item">Top autocomplete terms</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-panel">
+            <section class="search-panel">
+                <div class="search-box">
+                    <span class="search-icon">🔎</span>
+                    <input id="searchInput" placeholder="Search documents, code, and notes..." autocomplete="off" />
+                </div>
+                <ul id="suggestions" class="suggestions"></ul>
+            </section>
+
+            <section class="results-panel">
+                <div class="results-header">
+                    <div>
+                        <h2>Search results</h2>
+                        <p>Instant suggestions and relevance-based ranking.</p>
+                    </div>
+                    <button id="clearButton" type="button">Clear</button>
+                </div>
+                <div id="results" class="results"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

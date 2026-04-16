@@ -1,0 +1,2 @@
+The least recently used cache keeps the most active queries available for fast retrieval.
+LRU uses a hashmap and doubly linked list to manage entry expiration.
