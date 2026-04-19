@@ -6,6 +6,10 @@ import com.project.util.Tokenizer;
 import jakarta.annotation.PostConstruct;
 import org.apache.tika.Tika;
 import org.apache.tika.exception.TikaException;
+import org.apache.tika.parser.AutoDetectParser;
+import org.apache.tika.sax.ToHTMLContentHandler;
+import org.apache.tika.metadata.Metadata;
+import org.apache.tika.parser.ParseContext;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -106,5 +110,29 @@ public class IndexService {
 
     public String getDocumentText(String fileName) {
         return documentText.getOrDefault(fileName, "");
+    }
+
+    public Path getFilePath(String fileName) {
+        Path root = Paths.get("data").toAbsolutePath().normalize();
+        Path file = root.resolve(fileName).normalize();
+        if (!file.startsWith(root)) {
+            throw new SecurityException("Invalid file path");
+        }
+        return file;
+    }
+
+    public String getDocumentHtml(String fileName) {
+        Path file = getFilePath(fileName);
+        if (!Files.exists(file)) return "";
+        try (InputStream stream = Files.newInputStream(file)) {
+            AutoDetectParser parser = new AutoDetectParser();
+            ToHTMLContentHandler handler = new ToHTMLContentHandler();
+            Metadata metadata = new Metadata();
+            parser.parse(stream, handler, metadata, new ParseContext());
+            return handler.toString();
+        } catch (Exception e) {
+            System.err.println("Error parsing HTML for " + fileName + ": " + e.getMessage());
+            return "";
+        }
     }
 }

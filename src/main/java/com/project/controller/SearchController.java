@@ -7,7 +7,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
@@ -40,5 +46,27 @@ public class SearchController {
                 "terms", indexService.getVocabularySize(),
                 "cacheSize", searchService.getCacheSize()
         );
+    }
+
+    @GetMapping(value = "/file", produces = "text/plain; charset=utf-8")
+    public String getFile(@RequestParam(name = "name") String fileName) {
+        return indexService.getDocumentText(fileName);
+    }
+
+    @GetMapping(value = "/file/raw")
+    public ResponseEntity<Resource> getRawFile(@RequestParam(name = "name") String fileName) {
+        Path file = indexService.getFilePath(fileName);
+        if (!Files.exists(file)) {
+            return ResponseEntity.notFound().build();
+        }
+        Resource resource = new FileSystemResource(file);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + file.getFileName().toString() + "\"")
+                .body(resource);
+    }
+
+    @GetMapping(value = "/file/html", produces = "text/html; charset=utf-8")
+    public String getFileHtml(@RequestParam(name = "name") String fileName) {
+        return indexService.getDocumentHtml(fileName);
     }
 }

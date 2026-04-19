@@ -80,7 +80,7 @@ function renderResults(items) {
         .map(item => {
             const snippet = highlightTerms(item.snippet, searchInput.value.split(/\s+/));
             return `
-                <article class="result-card">
+                <article class="result-card" style="cursor: pointer;" onclick="window.location.href='/viewer.html?file=' + encodeURIComponent('${item.fileName}') + '&q=' + encodeURIComponent(document.getElementById('searchInput').value.trim())">
                     <h2>${item.fileName}</h2>
                     <div class="meta">Score: ${item.score.toFixed(2)}</div>
                     <p class="snippet">${snippet}</p>

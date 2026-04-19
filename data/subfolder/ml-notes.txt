@@ -1,4 +1,0 @@
-This is a document about machine learning algorithms.
-Machine learning includes supervised learning, unsupervised learning, and reinforcement learning.
-Key algorithms include decision trees, neural networks, and support vector machines.
-Data preprocessing is crucial for good model performance.
