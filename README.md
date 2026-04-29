@@ -36,15 +36,20 @@ A lightweight, local file search engine built with Java Spring Boot, featuring a
    cd mini_search_engine
    ```
 
-3. **Build the project**:
+3. **Build and Package the application**:
+   This compiles the code and packages it into an executable JAR file.
    ```bash
-   mvn clean compile
+   mvn clean package
    ```
 
 4. **Run the application**:
+   Start the compiled executable JAR file:
    ```bash
-   mvn spring-boot:run
-   ```   *Note: Ensure Java 21 is set as the default JDK or set `JAVA_HOME` to your Java 21 installation.*
+   java -jar target/mini-search-engine-0.0.1-SNAPSHOT.jar
+   ```
+   *Alternatively, for quick development startups without building a `.jar`, you can use `mvn spring-boot:run`.*
+   *Note: Ensure Java 21 is set as the default JDK or set `JAVA_HOME` to your Java 21 installation.*
+
 5. **Access the web interface**:
    Open your browser and go to `http://localhost:8080`.
 

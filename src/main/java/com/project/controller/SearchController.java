@@ -60,7 +60,15 @@ public class SearchController {
             return ResponseEntity.notFound().build();
         }
         Resource resource = new FileSystemResource(file);
+        String contentType = null;
+        try {
+            contentType = Files.probeContentType(file);
+        } catch (java.io.IOException e) {}
+        if (contentType == null) {
+            contentType = "application/octet-stream";
+        }
         return ResponseEntity.ok()
+                .contentType(org.springframework.http.MediaType.parseMediaType(contentType))
                 .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + file.getFileName().toString() + "\"")
                 .body(resource);
     }
